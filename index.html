@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Our Monthsary</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Work+Sans:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- ===================================================== -->
+  <!-- HERO: the big wax-seal style month counter             -->
+  <!-- EDIT: change data-start-date below to your actual date -->
+  <!-- ===================================================== -->
+  <header class="hero">
+    <img class="hero__photo" src="assets/us.jpg" alt="The two of us" />
+
+    <div class="hero__stamp" id="heroStamp">
+      <span class="hero__perforation" aria-hidden="true"></span>
+      <span class="hero__month-number" id="monthNumber">1</span>
+      <span class="hero__month-label">MONTHS</span>
+    </div>
+
+    <p class="hero__eyebrow">a small collection, kept carefully</p>
+    <h1 class="hero__names">
+      My Cute Princess <span class="hero__amp">&amp;</span> Me
+    </h1>
+    <p class="hero__since" id="sinceText">
+      together since —
+    </p>
+
+    <a class="hero__scroll-cue" href="#album">see the album ↓</a>
+  </header>
+
+  <!-- ===================================================== -->
+  <!-- ALBUM: one "stamp" per month                            -->
+  <!-- EDIT: duplicate .stamp-card blocks to add more months  -->
+  <!-- ===================================================== -->
+  <main id="album" class="album">
+    <h2 class="album__title">Our Story</h2>
+    <p class="album__subtitle">Every month, a little proof we made it.</p>
+
+    <div class="album__grid">
+
+      <article class="stamp-card">
+        <div class="stamp-card__frame">
+          <span class="stamp-card__no">01</span>
+          <span class="stamp-card__icon">🌱</span>
+        </div>
+        <h3 class="stamp-card__title">Getting to Know You</h3>
+        <p class="stamp-card__note">What began as two people getting to know each other. Laughter that still makes me smile, and conversations that could last for hours.</p>
+      </article>
+
+      <article class="stamp-card">
+        <div class="stamp-card__frame">
+          <span class="stamp-card__no">02</span>
+          <span class="stamp-card__icon">💛</span>
+        </div>
+        <h3 class="stamp-card__title">Becoming Us</h3>
+        <p class="stamp-card__note">It's grown into something steady, comforting, and incredibly beautiful. Happy 2 monthsary to us.</p>
+      </article>
+
+      <!-- Add more <article class="stamp-card"> blocks here as months pass -->
+
+    </div>
+  </main>
+
+  <!-- ===================================================== -->
+  <!-- LETTER: a personal note, styled handwritten             -->
+  <!-- ===================================================== -->
+  <section class="letter">
+    <div class="letter__paper">
+      <p class="letter__body">
+        It's funny how time works. We've only been official for a short while, yet somehow it feels as though we've been together for years. Being with you feels so natural, so effortless, that it's hard to imagine what life was like before we became us.
+      </p>
+      <p class="letter__body">
+        What began as two people getting to know each other has grown into something steady, comforting, and incredibly beautiful. In such a short time, you've become one of the most important parts of my life.
+      </p>
+      <p class="letter__body">
+        We've shared laughter that still makes me smile, conversations that could last for hours, moments of excitement, days of uncertainty, quiet reassurance, and countless little memories that might seem ordinary to everyone else but to me, they're priceless. You've found your way into my everyday thoughts, my prayers, my happiest moments, and the memories I'll always cherish.
+      </p>
+      <p class="letter__body">
+        Thank you for being exactly who you are. Thank you for choosing me, for choosing us, and for making every day feel a little brighter simply by being in it.
+      </p>
+      <p class="letter__body">
+        Here's to every memory we've already created, every adventure we're living today, and every beautiful chapter still waiting to be written. With all my love, here's to us. 💛
+      </p>
+      <p class="letter__body letter__body--closing">
+        I love you baby. Happy 2 monthsary to us.
+      </p>
+      <p class="letter__signature">— with all my love</p>
+      <div class="letter__seal" aria-hidden="true"></div>
+    </div>
+  </section>
+
+  <footer class="site-footer">
+    <p>made with care, one month at a time</p>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>

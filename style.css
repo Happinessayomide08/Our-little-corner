@@ -1,0 +1,284 @@
+/* =========================================================
+   TOKENS
+   ========================================================= */
+:root {
+  --ink-deep:      #1B1330;   /* page background, midnight ink */
+  --ink-surface:   #271C40;   /* card / raised surface */
+  --ink-line:      #6B5490;   /* muted violet borders */
+  --paper:         #F5E9E2;   /* warm ivory text */
+  --paper-dim:     #C9BBD6;   /* muted lavender-grey text */
+  --gold:          #D4A574;   /* postage-stamp gold accent */
+  --rose:          #E8879A;   /* dusty rose accent */
+
+  --font-display: 'Cormorant Garamond', serif;
+  --font-body: 'Work Sans', sans-serif;
+
+  --space-1: 0.5rem;
+  --space-2: 1rem;
+  --space-3: 1.75rem;
+  --space-4: 3rem;
+  --space-5: 5rem;
+}
+
+* { box-sizing: border-box; }
+
+html { scroll-behavior: smooth; }
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  * { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; }
+}
+
+body {
+  margin: 0;
+  background: var(--ink-deep);
+  background-image:
+    radial-gradient(circle at 15% 10%, rgba(232, 135, 154, 0.08), transparent 40%),
+    radial-gradient(circle at 85% 30%, rgba(212, 165, 116, 0.07), transparent 45%);
+  color: var(--paper);
+  font-family: var(--font-body);
+  line-height: 1.6;
+}
+
+a { color: var(--gold); }
+a:focus-visible, button:focus-visible, .stamp-card:focus-visible {
+  outline: 2px solid var(--gold);
+  outline-offset: 3px;
+}
+
+/* =========================================================
+   HERO
+   ========================================================= */
+.hero {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: var(--space-4) var(--space-2);
+}
+
+.hero__photo {
+  width: clamp(140px, 26vw, 190px);
+  aspect-ratio: 1;
+  object-fit: cover;
+  border-radius: 50%;
+  border: 3px solid var(--gold);
+  box-shadow: 0 14px 40px rgba(0,0,0,0.45);
+  margin-bottom: var(--space-3);
+  opacity: 0;
+  animation: rise-in 0.8s ease forwards;
+}
+
+.hero__stamp {
+  position: relative;
+  width: clamp(160px, 30vw, 220px);
+  aspect-ratio: 1;
+  background: var(--ink-surface);
+  border: 3px dashed var(--ink-line);
+  border-radius: 4px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-1);
+  box-shadow: 0 0 0 6px var(--ink-deep), 0 20px 60px rgba(0,0,0,0.45);
+  opacity: 0;
+  transform: translateY(14px) rotate(-3deg);
+  animation: stamp-in 0.9s cubic-bezier(.2,.8,.2,1) forwards;
+}
+
+@keyframes stamp-in {
+  to { opacity: 1; transform: translateY(0) rotate(-3deg); }
+}
+
+.hero__month-number {
+  font-family: var(--font-display);
+  font-size: clamp(2.5rem, 7vw, 3.5rem);
+  font-weight: 600;
+  color: var(--gold);
+  line-height: 1;
+}
+
+.hero__month-label {
+  font-size: 0.75rem;
+  letter-spacing: 0.25em;
+  color: var(--paper-dim);
+}
+
+.hero__eyebrow {
+  margin-top: var(--space-4);
+  font-size: 0.8rem;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  color: var(--rose);
+}
+
+.hero__names {
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: clamp(2.2rem, 6vw, 4rem);
+  margin: var(--space-1) 0;
+}
+
+.hero__amp {
+  color: var(--gold);
+  font-style: italic;
+}
+
+.hero__since {
+  color: var(--paper-dim);
+  font-size: 1rem;
+}
+
+.hero__scroll-cue {
+  margin-top: var(--space-4);
+  font-size: 0.85rem;
+  text-decoration: none;
+  color: var(--paper-dim);
+  border-bottom: 1px solid transparent;
+  transition: border-color 0.2s ease, color 0.2s ease;
+}
+.hero__scroll-cue:hover { color: var(--gold); border-color: var(--gold); }
+
+/* =========================================================
+   ALBUM
+   ========================================================= */
+.album {
+  max-width: 1000px;
+  margin: 0 auto;
+  padding: var(--space-5) var(--space-2);
+  text-align: center;
+}
+
+.album__title {
+  font-family: var(--font-display);
+  font-size: clamp(1.8rem, 4vw, 2.6rem);
+  margin-bottom: var(--space-1);
+}
+
+.album__subtitle {
+  color: var(--paper-dim);
+  margin-bottom: var(--space-4);
+}
+
+.album__grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: var(--space-3);
+}
+
+.stamp-card {
+  background: var(--ink-surface);
+  border: 1px solid var(--ink-line);
+  border-radius: 6px;
+  padding: var(--space-3);
+  text-align: left;
+  opacity: 0;
+  transform: translateY(18px);
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+
+.stamp-card.is-visible {
+  animation: rise-in 0.6s ease forwards;
+}
+
+@keyframes rise-in {
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.stamp-card:hover {
+  transform: translateY(-4px) rotate(-1deg);
+  box-shadow: 0 14px 30px rgba(0,0,0,0.35);
+}
+
+.stamp-card__frame {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: var(--space-2);
+}
+
+.stamp-card__no {
+  font-family: var(--font-display);
+  font-size: 1.1rem;
+  color: var(--gold);
+  letter-spacing: 0.05em;
+}
+
+.stamp-card__icon { font-size: 1.4rem; }
+
+.stamp-card__title {
+  font-family: var(--font-display);
+  font-size: 1.4rem;
+  margin: 0 0 var(--space-1);
+}
+
+.stamp-card__note {
+  color: var(--paper-dim);
+  font-size: 0.95rem;
+  margin: 0;
+}
+
+/* =========================================================
+   LETTER
+   ========================================================= */
+.letter {
+  padding: var(--space-5) var(--space-2);
+  display: flex;
+  justify-content: center;
+}
+
+.letter__paper {
+  position: relative;
+  max-width: 560px;
+  width: 100%;
+  background: var(--ink-surface);
+  border: 1px solid var(--ink-line);
+  border-radius: 4px;
+  padding: var(--space-4);
+}
+
+.letter__body {
+  font-family: var(--font-display);
+  font-style: italic;
+  font-size: clamp(1.05rem, 2.2vw, 1.25rem);
+  line-height: 1.7;
+  color: var(--paper);
+  margin: 0 0 var(--space-2);
+}
+
+.letter__body--closing {
+  color: var(--rose);
+  font-weight: 600;
+}
+
+.letter__signature {
+  margin-top: var(--space-3);
+  font-family: var(--font-display);
+  font-size: 1.2rem;
+  color: var(--gold);
+  text-align: right;
+}
+
+.letter__seal {
+  position: absolute;
+  bottom: -18px;
+  right: 28px;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 35% 30%, var(--rose), #b85a6e 70%);
+  box-shadow: 0 6px 14px rgba(0,0,0,0.4);
+}
+
+/* =========================================================
+   FOOTER
+   ========================================================= */
+.site-footer {
+  text-align: center;
+  padding: var(--space-4) var(--space-2) var(--space-5);
+  color: var(--paper-dim);
+  font-size: 0.85rem;
+}
